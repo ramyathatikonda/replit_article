@@ -15,6 +15,30 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 public class ArticleController {
 
+    private static final List<Comment> commentsList = new ArrayList<>(Arrays.asList(
+        new Comment(
+            "c1",
+            "Dr. Robert Thompson",
+            "Cardiologist, Cleveland Clinic",
+            "Excellent comprehensive review. In my practice, I've seen remarkable results with SGLT2 inhibitors in heart failure patients, even those without diabetes. The cardiovascular benefits are truly impressive and have changed how we approach management.",
+            "2 days ago"
+        ),
+        new Comment(
+            "c2",
+            "Dr. Emily Watson",
+            "Internal Medicine, Johns Hopkins",
+            "The section on lifestyle modifications is particularly valuable. I find that combining dietary counseling with pharmacotherapy yields the best outcomes. However, patient adherence remains a significant challenge. Would love to see more discussion on practical strategies for improving compliance.",
+            "3 days ago"
+        ),
+        new Comment(
+            "c3",
+            "Dr. Michael Lee",
+            "Preventive Cardiology, UCLA Medical Center",
+            "Great article. One point worth emphasizing: the importance of early intervention. Waiting until patients are truly 'high-risk' may miss opportunities for prevention. I advocate for aggressive risk factor modification even in intermediate-risk populations.",
+            "5 days ago"
+        )
+    ));
+
     @GetMapping("/article")
     public Article getArticle() {
         List<Author> authors = Arrays.asList(
@@ -121,35 +145,21 @@ public class ArticleController {
 
     @GetMapping("/comments")
     public List<Comment> getComments() {
-        return Arrays.asList(
-            new Comment(
-                "c1",
-                "Dr. Robert Thompson",
-                "Cardiologist, Cleveland Clinic",
-                "Excellent comprehensive review. In my practice, I've seen remarkable results with SGLT2 inhibitors in heart failure patients, even those without diabetes. The cardiovascular benefits are truly impressive and have changed how we approach management.",
-                "2 days ago"
-            ),
-            new Comment(
-                "c2",
-                "Dr. Emily Watson",
-                "Internal Medicine, Johns Hopkins",
-                "The section on lifestyle modifications is particularly valuable. I find that combining dietary counseling with pharmacotherapy yields the best outcomes. However, patient adherence remains a significant challenge. Would love to see more discussion on practical strategies for improving compliance.",
-                "3 days ago"
-            ),
-            new Comment(
-                "c3",
-                "Dr. Michael Lee",
-                "Preventive Cardiology, UCLA Medical Center",
-                "Great article. One point worth emphasizing: the importance of early intervention. Waiting until patients are truly 'high-risk' may miss opportunities for prevention. I advocate for aggressive risk factor modification even in intermediate-risk populations.",
-                "5 days ago"
-            )
-        );
+        return new ArrayList<>(commentsList);
     }
 
     @PostMapping("/comments")
     public Comment addComment(@RequestBody Comment comment) {
+        if (comment.getAuthorName() == null || comment.getAuthorName().trim().isEmpty()) {
+            throw new IllegalArgumentException("Author name is required");
+        }
+        if (comment.getContent() == null || comment.getContent().trim().isEmpty()) {
+            throw new IllegalArgumentException("Comment content is required");
+        }
+        
         comment.setId("c" + System.currentTimeMillis());
         comment.setTimestamp("Just now");
+        commentsList.add(0, comment);
         return comment;
     }
 }
