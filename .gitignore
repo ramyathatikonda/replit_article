@@ -1,25 +1,11 @@
-# Java
-target/
-*.class
-*.jar
-*.war
-*.ear
-*.iml
-.idea/
-.DS_Store
-
-# Maven
-.mvn/
-mvnw
-mvnw.cmd
-
 # Node.js
 node_modules/
 npm-debug.log
 yarn-error.log
-package-lock.json
 dist/
-.vite/
+
+# macOS
+.DS_Store
 
 # IDE
 .vscode/
@@ -27,6 +13,6 @@ dist/
 *.swo
 *~
 
-# Build
-build/
-out/
+# Replit-specific (can be removed for non-Replit environments)
+.replit
+replit.nix
